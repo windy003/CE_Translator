@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #1f2328;
+      background: #fff;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+    label {
+      display: block;
+      margin: 12px 0 4px;
+      font-weight: 600;
+    }
+    input[type="password"],
+    input[type="text"],
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 8px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .row input[type="checkbox"] {
+      margin: 0;
+    }
+    .row label {
+      margin: 0;
+      font-weight: 400;
+    }
+    button {
+      margin-top: 14px;
+      width: 100%;
+      padding: 8px;
+      background: #2da44e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #2c974b; }
+    #translateNow {
+      background: #0969da;
+    }
+    #translateNow:hover { background: #0860ca; }
+    .hint {
+      margin-top: 6px;
+      color: #656d76;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .hint a { color: #0969da; }
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 16px;
+    }
+    .ok { color: #1a7f37; }
+    .err { color: #cf222e; }
+  </style>
+</head>
+<body>
+  <h1>GitHub README 翻译 (DeepSeek)</h1>
+
+  <label for="apiKey">DeepSeek API Key</label>
+  <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+  <div class="hint">
+    在 <a href="https://platform.deepseek.com/api_keys" target="_blank">platform.deepseek.com</a>
+    创建。Key 只保存在本地浏览器,不会上传到第三方。
+  </div>
+
+  <label for="model">模型</label>
+  <select id="model">
+    <option value="deepseek-chat">deepseek-chat(推荐)</option>
+    <option value="deepseek-reasoner">deepseek-reasoner</option>
+  </select>
+
+  <label for="targetLang">目标语言</label>
+  <input id="targetLang" type="text" value="中文(简体)" />
+
+  <label for="fontFamily">字体</label>
+  <select id="fontFamily">
+    <option value="inherit">默认(跟随页面)</option>
+    <option value="&quot;SimSun&quot;, &quot;宋体&quot;, serif">宋体</option>
+    <option value="&quot;SimHei&quot;, &quot;黑体&quot;, sans-serif">黑体</option>
+    <option value="&quot;KaiTi&quot;, &quot;楷体&quot;, &quot;STKaiti&quot;, serif">楷体</option>
+    <option value="&quot;Microsoft YaHei&quot;, &quot;微软雅黑&quot;, sans-serif">微软雅黑</option>
+    <option value="&quot;FangSong&quot;, &quot;仿宋&quot;, serif">仿宋</option>
+  </select>
+
+  <label for="fontWeight">字体粗细</label>
+  <select id="fontWeight">
+    <option value="normal">正常</option>
+    <option value="500">中等</option>
+    <option value="600">较粗</option>
+    <option value="bold">加粗</option>
+  </select>
+
+  <label for="fontSize">译文字号 (px)</label>
+  <input id="fontSize" type="number" min="8" max="40" step="1" value="14" />
+
+  <label for="lineHeight">行间距(倍数)</label>
+  <input id="lineHeight" type="number" min="1" max="4" step="0.1" value="1.6" />
+
+  <label for="letterSpacing">字间距 (px)</label>
+  <input id="letterSpacing" type="number" min="-2" max="10" step="0.5" value="0" />
+
+  <div class="row">
+    <input id="autoTranslate" type="checkbox" />
+    <label for="autoTranslate">打开 GitHub 页面时自动翻译</label>
+  </div>
+
+  <button id="save">保存设置</button>
+  <button id="translateNow">翻译当前页面</button>
+
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

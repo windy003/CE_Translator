@@ -1,0 +1,72 @@
+/* 译文样式 —— 双语对照 */
+.ds-translation {
+  color: #000; /* 纯黑 */
+  font-family: var(--ds-translation-font-family, inherit); /* 字体 */
+  font-weight: var(--ds-translation-font-weight, normal); /* 字体粗细 */
+  font-size: var(--ds-translation-font-size, 0.95em); /* 由设置控制 */
+  line-height: var(--ds-translation-line-height, 1.6); /* 行间距 */
+  letter-spacing: var(--ds-translation-letter-spacing, normal); /* 字间距(仅中文) */
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 2px solid #d0d7de; /* 灰色竖线,仅用于区分原文/译文 */
+}
+
+/* 非中文片段(英文/代码/URL/数字):字间距还原为正常 */
+.ds-translation .ds-latin {
+  letter-spacing: normal;
+}
+
+/* 列表 / 单元格内的译文换行显示 */
+li > .ds-translation,
+td > .ds-translation,
+th > .ds-translation,
+dt > .ds-translation,
+dd > .ds-translation,
+summary > .ds-translation {
+  display: block;
+}
+
+/* 隐藏译文 */
+body.ds-hide-translations .ds-translation {
+  display: none !important;
+}
+
+/* 暗色模式适配:竖线变暗,文字仍跟随原文颜色 */
+@media (prefers-color-scheme: dark) {
+  .ds-translation {
+    border-left-color: #30363d;
+  }
+}
+
+/* 悬浮按钮:默认隐藏,仅翻译中 / 快捷键切换时短暂显示 */
+#ds-translate-btn {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 99999;
+  background: #2da44e;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  user-select: none;
+  transition: opacity 0.2s, background 0.15s, transform 0.1s;
+}
+
+#ds-translate-btn.ds-visible {
+  display: block;
+}
+
+#ds-translate-btn:hover {
+  background: #2c974b;
+  transform: translateY(-1px);
+}
+
+#ds-translate-btn.ds-busy {
+  background: #6e7781;
+  cursor: progress;
+}

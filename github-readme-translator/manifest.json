@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub README 翻译 (DeepSeek)",
+  "version": "1.0.0",
+  "description": "像沉浸式翻译一样,将 GitHub 上的 README / Markdown 文档从英文翻译成中文(双语对照),使用 DeepSeek API。",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.deepseek.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GitHub README 翻译 (DeepSeek)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
